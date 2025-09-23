@@ -67,20 +67,73 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // ===== YOUR CHALLENGE: IMPLEMENT THESE FUNCTIONS =====
 
-// TODO: Add keyboard event listener
-// document.addEventListener("keydown", (event) => {
-//     // Your code here!
-// });
+document.addEventListener("keydown", (event) => {
+    let key = event.key.toUpperCase();
+    if(gameOver === false){
+        switch (key){
+            case "ENTER":
+                logDebug("Enter");
+                //submitGuess()
+                //break
+            case "BACKSPACE":
+                deleteLetter()
+                break
+            default:
+                if (key.length === 1 && key.match(/[A-Z]/)){
+                    
+                    //found out this about Regular expressions while I was googling how to stop users from entering things like / or >
+                    // see here https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/match 
+                    addLetter(key)
+                    
+                }
+                break
+        }
 
-// TODO: Implement addLetter function
-// function addLetter(letter) {
-//     // Your code here!
-// }
+    }
+});
 
-// TODO: Implement deleteLetter function  
-// function deleteLetter() {
-//     // Your code here!
-// }
+function addLetter(letter) {
+    logDebug(`🎯 addLetter("${letter}") called`, 'info');
+    
+    if(currentTile >= 5)
+    {
+        logDebug("full");
+    }
+    else
+    {
+       let  row = rows[currentRow].querySelectorAll('.tile');
+        
+        row[currentTile].textContent = letter;
+        //row[currentTile].clasList.add('.filled');
+        currentTile ++;
+        Word = getCurrentWord();
+        logDebug(Word)
+
+    }
+    
+}
+
+
+/*function deleteLetter() {
+    Word = getCurrentWord();
+    if (Word.length == 0)
+    {
+        logDebug("empty")
+    }
+    else
+    {
+        logDebug("Back");
+        let  row = rows[currentRow].querySelectorAll('.tile');
+        row[currentTile].textContent = "";
+        currentTile --;
+        Word = getCurrentWord();
+        logDebug(Word)
+    }
+
+}
+*/
+
+
 
 // TODO: Implement submitGuess function
 // function submitGuess() {
