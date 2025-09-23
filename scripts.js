@@ -3,6 +3,7 @@ const TARGET_WORD = "WORDS";  // Our secret word for testing
 let currentRow = 0;           // Which row we're filling (0-5)
 let currentTile = 0;          // Which tile in the row (0-4)
 let gameOver = false;         // Is the game finished?
+let row; //to hold the object of the current row
 
 // DOM element references (set up on page load)
 let gameBoard, rows, debugOutput;
@@ -98,47 +99,55 @@ function addLetter(letter) {
     if(currentTile >= 5)
     {
         logDebug("full");
+        return
     }
     else
     {
-       let  row = rows[currentRow].querySelectorAll('.tile');
-        
+        row = rows[currentRow].querySelectorAll('.tile');
         row[currentTile].textContent = letter;
-        //row[currentTile].clasList.add('.filled');
+        row[currentTile].classList.add('filled');
         currentTile ++;
         Word = getCurrentWord();
         logDebug(Word)
-
+        return
     }
     
 }
 
 
-/*function deleteLetter() {
-    Word = getCurrentWord();
-    if (Word.length == 0)
-    {
-        logDebug("empty")
-    }
+
+
+
+function deleteLetter() {
+    logDebug(`🗑️ deleteLetter() called`, 'info');
+    if (currentTile <= 0) {
+    logDebug("empty");
+    return;
+}
+    
     else
     {
-        logDebug("Back");
-        let  row = rows[currentRow].querySelectorAll('.tile');
-        row[currentTile].textContent = "";
+        row = rows[currentRow].querySelectorAll('.tile');
         currentTile --;
+        row[currentTile].textContent = "";
+        row[currentTile].classList.remove('filled');
         Word = getCurrentWord();
         logDebug(Word)
+        return
     }
 
 }
-*/
+
 
 
 
 // TODO: Implement submitGuess function
-// function submitGuess() {
-//     // Your code here!
-// }
+function submitGuess() {
+    if (currentTile < 5)
+    {
+        logDebug("not done")
+    }
+}
 
 // TODO: Implement checkGuess function (the hardest part!)
 // function checkGuess(guess, tiles) {
