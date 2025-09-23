@@ -74,15 +74,15 @@ document.addEventListener("keydown", (event) => {
         switch (key){
             case "ENTER":
                 logDebug("Enter");
-                //submitGuess()
-                //break
+                submitGuess();
+                break
             case "BACKSPACE":
-                deleteLetter()
+                deleteLetter();
                 break
             default:
                 if (key.length === 1 && key.match(/[A-Z]/)){
                     
-                    //found out this about Regular expressions while I was googling how to stop users from entering things like / or >
+                    //found out about Regular expressions while I was googling how to stop users from entering things like / or >
                     // see here https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/match 
                     addLetter(key)
                     
@@ -143,9 +143,37 @@ function deleteLetter() {
 
 // TODO: Implement submitGuess function
 function submitGuess() {
-    if (currentTile < 5)
+    logDebug(`📝 submitGuess() called`, 'info');
+    if (currentTile !== 5) {
+    alert("Please enter 5 letters!");
+    return; 
+}
+    else
     {
-        logDebug("not done")
+        row = rows[currentRow].querySelectorAll('.tile');
+        let guess = getCurrentWord()
+        logDebug("guess = " + guess)
+        //checkGuess(guess, );
+        
+        if (guess === TARGET_WORD)
+        {
+            gameOver = true
+            setTimeout(alert('You win'),1000)
+            logDebug("Won")
+        }
+        else if (currentRow >= 5)
+        {
+            gameOver = true
+            setTimeout(alert('You Loose'),1000)
+            logDebug('Lost')
+
+        }
+        else
+        {
+            logDebug("continuing")
+        }
+        currentRow ++;
+        currentTile = 0;
     }
 }
 
