@@ -153,7 +153,7 @@ function submitGuess() {
         row = rows[currentRow].querySelectorAll('.tile');
         let guess = getCurrentWord()
         logDebug("guess = " + guess)
-        //checkGuess(guess, );
+        checkGuess(guess, TARGET_WORD);
         
         if (guess === TARGET_WORD)
         {
@@ -177,9 +177,64 @@ function submitGuess() {
     }
 }
 
-// TODO: Implement checkGuess function (the hardest part!)
-// function checkGuess(guess, tiles) {
-//     // Your code here!
-//     // Remember: handle duplicate letters correctly
-//     // Return the result array
-// }
+
+function checkGuess(guess, tiles) {
+    logDebug(`🔍 Starting analysis for "${guess}"`, 'info');
+    row = rows[currentRow].querySelectorAll('.tile');
+    
+    // TODO: Split TARGET_WORD and guess into arrays
+    const target = tiles.split('');
+    const guessArray = guess.split('');
+    const result = ['absent', 'absent', 'absent', 'absent', 'absent'];
+    //the null overwrite protection was not working becase these were being saved as strings so I had to google how to turn them into arrays
+    //https://www.geeksforgeeks.org/javascript/string-to-array-in-javascript/ 
+    
+    // STEP 1: Find exact matches
+    for (let i = 0; i < 5; i++) {
+        if (target[i] === guessArray[i]) {
+            result[i] = 'correct';
+            // TODO: mark both target[i] and guessArray[i] as used (null)
+            target[i] = null;
+            guessArray[i] = null;
+        }
+    }
+    logDebug(result);
+    
+    
+    // STEP 2: Find wrong position matches  
+    for (let i = 0; i < 5; i++) {
+        if (guessArray[i] !== null) { 
+            if (target.includes(guessArray[i]))
+            // I tried to use the in keyword here for way too long until I found .includes()
+            //https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split 
+            { 
+                result[i] = 'present';
+                index= target.indexOf(guessArray[i])
+                target[index] = null;
+            }
+            // TODO: look for guessArray[i] in remaining target letters
+            // TODO: if found, mark as 'present' and set target position to null
+        }
+    }
+    for (let i = 0; i <= 5; i++)
+    {
+        switch (result[i])
+        {
+            case 'correct':
+                row[i].classList.add('correct');
+                break
+            case 'present':
+                row[i].classList.add('present'); 
+                break
+            case 'absent':
+                row[i].classList.add('absent');
+                break
+        }
+
+    }
+
+    // TODO: Apply CSS classes to tiles -- we'll do this in the next step
+    logDebug(result)
+    return result;
+}
+
